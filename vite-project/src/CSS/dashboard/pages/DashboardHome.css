@@ -1,0 +1,699 @@
+/* Dashboard Outer Wrapper */
+.dashboard-home {
+  width: 100%;
+  background-color: #f6f8fc;
+  min-height: 100vh;
+  padding: 24px 20px 60px;
+  box-sizing: border-box;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+}
+
+.dashboard-home-wrapper {
+  width: 100%;
+  min-height: 0;
+  background: #f6f8fc;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.dashboard-home-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* Greeting Section */
+.dashboard-home-wrapper .dashboard-greeting {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  margin-bottom: 24px;
+}
+
+.dashboard-home-wrapper .greeting-sub,
+.dashboard-home-wrapper .greeting-meta,
+.dashboard-home-wrapper .dashboard-greeting span {
+  display: block;
+  font-size: 13px;
+  color: #64748b;
+  margin: 0;
+}
+
+.dashboard-home-wrapper .greeting-name,
+.dashboard-home-wrapper .dashboard-greeting h1 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #000000;
+  margin: 4px 0;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.dashboard-outline-link {
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #0f172a;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dashboard-outline-link:hover {
+  background-color: #f1f5f9;
+}
+
+/* Balance Card Banner */
+.balance-card-banner {
+  margin-bottom: 24px;
+  border-radius: 24px;
+  background: linear-gradient(115deg, #075be5, #0873ed);
+  padding: 24px;
+  color: #ffffff;
+  box-shadow: 0 14px 26px rgba(11, 107, 255, 0.18);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.balance-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.toggle-balance-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.toggle-balance-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.currency-toggle-pill {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 4px;
+}
+
+.currency-toggle-pill button {
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.currency-toggle-pill button.active {
+  background: #ffffff;
+  color: #0066ff;
+}
+
+.balance-amount-display {
+  min-height: 54px;
+  margin: 12px 0 20px;
+  display: flex;
+  align-items: center;
+}
+
+.balance-text {
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.masked-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.masked-dots span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.balance-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.deposit-action-btn,
+.buy-number-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 8px;
+  border: 0;
+  border-radius: 24px;
+  padding: 13px 18px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.deposit-action-btn {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.buy-number-action-btn {
+  background: #ffffff;
+  color: #0066ff;
+}
+
+/* Section Headings */
+.dashboard-home-wrapper .dashboard-section,
+.popular-services-section,
+.recent-transactions-section {
+  width: 100%;
+  margin-bottom: 28px;
+}
+
+.dashboard-home-wrapper .dashboard-section-heading,
+.section-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.dashboard-home-wrapper .dashboard-section-heading h2,
+.section-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #000000;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.dashboard-home-wrapper .dashboard-section-heading a,
+.buy-link-btn {
+  border: 0;
+  background: transparent;
+  color: #0066ff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.dashboard-home-wrapper .dashboard-section-heading a:hover,
+.buy-link-btn:hover {
+  text-decoration: underline;
+}
+
+.dashboard-home-wrapper .section-overline {
+  display: none;
+}
+
+/* Stats Cards Grid (Responsive Flex Alignment) */
+.stats-cards-grid,
+.dashboard-home-wrapper .stats-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 28px;
+}
+
+.stats-cards-grid > *,
+.dashboard-home-wrapper .stats-grid > * {
+  flex: 1 1 calc(25% - 9px);
+  min-width: 140px;
+  box-sizing: border-box;
+}
+
+.dashboard-home-wrapper .stat-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 16px;
+  border: 1px solid #dce3eb;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 115px;
+}
+
+.stat-icon-circle,
+.stat-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #0066ff;
+  background: #e4f1ff;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.stat-value,
+.stat-card-value {
+  font-size: 18px;
+  font-weight: 800;
+  color: #000000;
+  margin-bottom: 2px;
+}
+
+.stat-label,
+.stat-card-label {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* Popular Services Grid */
+.popular-services-grid,
+.dashboard-home-wrapper .services-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+
+.popular-services-grid > *,
+.dashboard-home-wrapper .services-grid > * {
+  flex: 1 1 calc(25% - 9px);
+  min-width: 140px;
+  box-sizing: border-box;
+}
+
+.dashboard-home-wrapper .service-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 16px;
+  border: 1px solid #dce3eb;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+  min-height: 115px;
+}
+
+.dashboard-home-wrapper .service-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+}
+
+.dashboard-home-wrapper .service-icon-wrapper,
+.dashboard-home-wrapper .service-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.dashboard-home-wrapper .service-icon-wrapper.whatsapp,
+.dashboard-home-wrapper .service-icon.whatsapp {
+  background: #e2f7ef;
+  color: #00a86b;
+}
+
+.dashboard-home-wrapper .service-icon-wrapper.telegram,
+.dashboard-home-wrapper .service-icon.telegram {
+  background: #e4f1ff;
+  color: #1d9bf0;
+}
+
+.dashboard-home-wrapper .service-icon-wrapper.instagram,
+.dashboard-home-wrapper .service-icon.instagram {
+  background: #ffe5ed;
+  color: #ff2e63;
+}
+
+.dashboard-home-wrapper .service-icon-wrapper.facebook,
+.dashboard-home-wrapper .service-icon.facebook {
+  background: #e0edff;
+  color: #1877f2;
+}
+
+.service-card-info {
+  min-width: 0;
+  width: 100%;
+}
+
+.dashboard-home-wrapper .service-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: #000000;
+  margin: 0 0 2px 0;
+  letter-spacing: -0.01em;
+}
+
+.service-subtext {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+/* Recent Transactions Section */
+.dashboard-home-wrapper .transactions-section {
+  padding-bottom: 0;
+}
+
+.transaction-list,
+.recent-transactions-section .transaction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.transaction-row,
+.recent-transactions-section .transaction-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  border: 1px solid #dce3eb;
+  border-radius: 18px;
+  background: #ffffff;
+  padding: 12px 16px;
+  box-sizing: border-box;
+}
+
+.transaction-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  font-size: 18px;
+}
+
+.transaction-icon.deposit {
+  color: #16a34a;
+  background: #e6f4ea;
+}
+
+.transaction-icon.purchase {
+  color: #0062e0;
+  background: #e0edff;
+}
+
+.transaction-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.transaction-copy strong {
+  display: block;
+  overflow: hidden;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.transaction-copy span {
+  display: block;
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.transaction-amount {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.transaction-amount strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.transaction-amount .positive {
+  color: #16a34a;
+}
+
+.transaction-amount .negative {
+  color: #0f172a;
+}
+
+.transaction-amount span {
+  border-radius: 8px;
+  background: #e6f4ea;
+  color: #16a34a;
+  padding: 3px 8px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+/* MOBILE FIX */
+@media (max-width: 640px) {
+  .security-page {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 16px;
+    overflow-x: hidden;
+  }
+
+  .security-header {
+    margin-bottom: 20px;
+  }
+
+  .security-header h1 {
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
+  .security-header p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .security-card {
+    width: 100%;
+    max-width: 100%;
+    padding: 18px;
+    margin: 0;
+    border-radius: 16px;
+  }
+
+  .security-banner {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 24px;
+    gap: 12px;
+    border-radius: 14px;
+    align-items: flex-start;
+  }
+
+  .banner-icon-wrapper {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+  }
+
+  .banner-info {
+    min-width: 0;
+  }
+
+  .banner-info h2 {
+    font-size: 16px;
+  }
+
+  .banner-info p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .security-form {
+    width: 100%;
+    gap: 18px;
+  }
+
+  .security-page .form-group {
+    width: 100%;
+  }
+
+  .security-page .form-group input {
+    width: 100%;
+    height: 48px;
+    font-size: 14px;
+    padding: 0 14px;
+  }
+
+  .form-actions-row {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .toggle-password-btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .change-password-btn {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+}
+
+/* SMALL PHONES */
+@media (max-width: 380px) {
+  .security-page {
+    padding: 12px;
+  }
+
+  .security-card {
+    padding: 15px;
+  }
+
+  .security-banner {
+    padding: 14px;
+  }
+
+  .security-header h1 {
+    font-size: 23px;
+  }
+}/* -----------------------------------------------------------------------------
+   Balance loading / error / rate states
+   -----------------------------------------------------------------------------
+   Shown while the balance or the USD rate is being fetched on the blue banner.
+   Uses the banner's own white text so the loader never disappears against it.
+   -------------------------------------------------------------------------- */
+.balance-loading-bar {
+  display: inline-block;
+  width: 190px;
+  max-width: 60%;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.38) 50%,
+    rgba(255, 255, 255, 0.18) 100%
+  );
+  background-size: 200% 100%;
+  animation: balance-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes balance-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.balance-error-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Retry the balance fetch without leaving the dashboard. */
+.balance-retry-btn {
+  padding: 6px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.balance-retry-btn:hover,
+.balance-retry-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.9);
+  outline: none;
+}
+
+/* Small note shown when the rate request failed and a cached rate is in use. */
+.rate-fallback-note {
+  flex-basis: 100%;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .balance-loading-bar {
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .balance-loading-bar {
+    width: 140px;
+    height: 28px;
+  }
+}

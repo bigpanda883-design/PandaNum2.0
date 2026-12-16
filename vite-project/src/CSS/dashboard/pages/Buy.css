@@ -1,0 +1,810 @@
+/* Container Layout */
+.buy-flow-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #0d1727;
+  background-color: #f6f8fc;
+  box-sizing: border-box;
+}
+
+/* Slide Up Entrance Animation */
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-up-anim {
+  animation: slideUpFade 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Header & Progress Bar */
+.buy-header {
+  margin-bottom: 20px;
+}
+
+.buy-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.buy-back-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #e5e7eb;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.buy-back-btn:hover {
+  background-color: #f3f4f6;
+}
+
+.buy-main-title {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.buy-step-indicator {
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* 3 Segment Progress Line */
+.buy-progress-bar {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.progress-segment {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background-color: #e2e8f0;
+  transition: background-color 0.3s ease;
+}
+
+.progress-segment.active {
+  background-color: #0066ff;
+}
+
+.step-subtitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 16px;
+}
+
+.provider-source-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.provider-source-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.provider-source-card.active {
+  border-color: #bfdbfe;
+}
+
+.provider-source-card.disabled {
+  background: #f8fafc;
+}
+
+.provider-source-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.provider-source-heading h3 {
+  margin: 0;
+  color: #0d1727;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.provider-source-heading span {
+  flex: 0 0 auto;
+  color: #64748b;
+  font-size: 11px;
+  text-align: right;
+}
+
+.provider-source-card > p {
+  min-height: 36px;
+  margin: 8px 0 14px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.provider-source-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.provider-service-chip {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.provider-service-chip svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+}
+
+.provider-service-chip:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.provider-source-action {
+  width: 100%;
+  min-height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: #0066ff;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.provider-source-card.disabled .provider-source-action {
+  background: #e2e8f0;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+/* STEP 1: SERVICES GRID (STRICT 2-COLUMN MOBILE FIT) */
+.buy-flow-container .services-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.buy-flow-container .service-card {
+  width: calc(50% - 6px);
+  background: #ffffff;
+  border: 1px solid #f1f5f9;
+  border-radius: 20px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.015);
+  box-sizing: border-box;
+  opacity: 0;
+  animation: slideUpFade 0.3s ease forwards;
+}
+
+.buy-flow-container .service-card:hover,
+.buy-flow-container .service-card:active {
+  border-color: #0066ff;
+  transform: scale(0.98);
+}
+
+/* Placeholder cards shown while the catalogue is still loading. They reuse the
+   real card geometry so the grid does not jump when the data arrives. */
+.buy-flow-container .service-card-skeleton {
+  cursor: default;
+  pointer-events: none;
+  opacity: 1;
+  animation: none;
+}
+
+.buy-flow-container .service-card-skeleton:hover,
+.buy-flow-container .service-card-skeleton:active {
+  border-color: #f1f5f9;
+  transform: none;
+}
+
+.buy-flow-container .skeleton-block {
+  display: block;
+  background: linear-gradient(90deg, #eef2f7 25%, #f8fafc 37%, #eef2f7 63%);
+  background-size: 400% 100%;
+  border-radius: 8px;
+  animation: skeletonShimmer 1.4s ease infinite;
+}
+
+.buy-flow-container .skeleton-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  margin-bottom: 16px;
+}
+
+.buy-flow-container .skeleton-line {
+  height: 12px;
+  width: 80%;
+  margin-bottom: 6px;
+}
+
+.buy-flow-container .skeleton-line.short {
+  width: 52%;
+  height: 10px;
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buy-flow-container .skeleton-block {
+    animation: none;
+  }
+}
+
+.buy-flow-container .service-icon-wrapper {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #f0f4f8;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.buy-flow-container .service-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0d1727;
+  margin: 0 0 4px 0;
+  letter-spacing: -0.01em;
+}
+
+.service-price {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0066ff;
+  margin: 0 0 2px 0;
+}
+
+.service-countries-count {
+  display: block;
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+/* STEP 2: COUNTRY SEARCH & LIST */
+.country-search-bar {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border: 1px solid #f1f5f9;
+  border-radius: 30px;
+  padding: 12px 18px;
+  gap: 10px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.country-search-bar .search-icon {
+  font-size: 18px;
+  color: #94a3b8;
+}
+
+.country-search-bar input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 14px;
+  color: #0d1727;
+}
+
+.countries-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.country-card {
+  background: #ffffff;
+  border: 1px solid #f1f5f9;
+  border-radius: 20px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  opacity: 0;
+  animation: slideUpFade 0.25s ease forwards;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.015);
+}
+
+.country-card:hover,
+.country-card:active {
+  border-color: #0066ff;
+}
+
+button.country-card {
+  width: 100%;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+button.country-card:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.country-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.country-flag-img {
+  width: 28px;
+  height: 20px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.country-flag-img-sm {
+  width: 22px;
+  height: 15px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.country-name {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0d1727;
+}
+
+.country-subtext {
+  display: block;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.country-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0066ff;
+}
+
+/* STEP 3: CONFIRM ORDER CARD */
+.confirm-card {
+  background: #ffffff;
+  border: 1px solid #f1f5f9;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.015);
+}
+
+.confirm-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  color: #0d1727;
+}
+
+.offer-toggle-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 18px;
+}
+
+.offer-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 92px;
+  width: 100%;
+  padding: 14px 12px;
+  border: 1px solid #dbeafe;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.offer-toggle:hover {
+  border-color: #60a5fa;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08);
+}
+
+.offer-toggle.active {
+  background: #eff6ff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.2);
+}
+
+.offer-toggle span {
+  font-size: 12px;
+  line-height: 1.3;
+  color: #64748b;
+}
+
+.offer-toggle.active span {
+  color: #1d4ed8;
+}
+
+.confirm-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 14px;
+}
+
+.confirm-label {
+  color: #64748b;
+}
+
+.confirm-value {
+  color: #0d1727;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.flex-align-center {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.confirm-app-logo {
+  display: flex;
+  align-items: center;
+  font-size: 18px;
+}
+
+.confirm-divider {
+  border: none;
+  border-top: 1px solid #f1f5f9;
+  margin: 12px 0;
+}
+
+.confirm-price {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0066ff;
+}
+
+.confirm-balance {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0d1727;
+}
+
+/* Submit Purchase Button */
+.confirm-submit-btn {
+  width: 100%;
+  background-color: #0066ff;
+  color: #ffffff;
+  border: none;
+  border-radius: 30px;
+  padding: 16px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+.confirm-submit-btn:hover {
+  background-color: #0052cc;
+}
+
+.confirm-submit-btn:active {
+  transform: scale(0.98);
+}
+
+.confirm-submit-btn:disabled {
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+.spinner-icon {
+  animation: spin 1s linear infinite;
+  font-size: 20px;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.balance-verification-notice {
+  text-align: center;
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.shield-icon {
+  color: #0066ff;
+}
+
+.no-results {
+  text-align: center;
+  padding: 30px;
+  color: #64748b;
+}
+
+/* Explains that the service list is intentionally shortened and searchable. */
+.buy-flow-container .service-more-hint {
+  margin: 12px 2px 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+/* Desktop override to support 3 columns on larger screens */
+@media (min-width: 769px) {
+  .buy-flow-container .service-card {
+    width: calc(33.333% - 11px);
+  }
+}
+/* -----------------------------------------------------------------------------
+   Insufficient funds + purchase error states (Buy flow)
+   -----------------------------------------------------------------------------
+   Shown on the confirm step when the wallet cannot cover the price, or when the
+   backend cannot fulfil the purchase. Replaces the confirm button rather than
+   sitting beside it, so there is exactly one clear next action.
+   -------------------------------------------------------------------------- */
+.insufficient-funds-card,
+.purchase-error-card {
+  margin-top: 16px;
+  padding: 20px;
+  border-radius: 18px;
+  background-color: #fff7ed;
+  border: 1px solid #fed7aa;
+}
+
+.purchase-error-card {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+}
+
+.insufficient-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.insufficient-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #9a3412;
+}
+
+.purchase-error-card .insufficient-header h3 {
+  color: #991b1b;
+}
+
+.insufficient-icon {
+  font-size: 18px;
+  color: #ea580c;
+  flex-shrink: 0;
+}
+
+.purchase-error-card .insufficient-icon {
+  color: #dc2626;
+}
+
+.insufficient-text {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #7c2d12;
+}
+
+.purchase-error-card .insufficient-text {
+  color: #7f1d1d;
+}
+
+.insufficient-shortfall {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: #9a3412;
+}
+
+.insufficient-shortfall strong {
+  font-weight: 800;
+}
+
+.insufficient-fund-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 24px;
+  background-color: #0062e0;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.insufficient-fund-btn:hover {
+  background-color: #004fb8;
+}
+
+/* Dark theme */
+html[data-theme="dark"] .dashboard-app .insufficient-funds-card {
+  background-color: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+html[data-theme="dark"]
+  .dashboard-app
+  .insufficient-funds-card
+  .insufficient-header
+  h3,
+html[data-theme="dark"]
+  .dashboard-app
+  .insufficient-funds-card
+  .insufficient-shortfall {
+  color: #fbbf24;
+}
+
+html[data-theme="dark"]
+  .dashboard-app
+  .insufficient-funds-card
+  .insufficient-text {
+  color: #fcd34d;
+}
+
+html[data-theme="dark"]
+  .dashboard-app
+  .insufficient-funds-card
+  .insufficient-icon {
+  color: #fbbf24;
+}
+
+html[data-theme="dark"] .dashboard-app .purchase-error-card {
+  background-color: rgba(220, 38, 38, 0.12);
+  border-color: rgba(220, 38, 38, 0.35);
+}
+
+html[data-theme="dark"]
+  .dashboard-app
+  .purchase-error-card
+  .insufficient-header
+  h3 {
+  color: #f87171;
+}
+
+html[data-theme="dark"] .dashboard-app .purchase-error-card .insufficient-text {
+  color: #fca5a5;
+}
+
+html[data-theme="dark"] .dashboard-app .purchase-error-card .insufficient-icon {
+  color: #f87171;
+}
+
+html[data-theme="dark"] .dashboard-app .provider-source-card,
+html[data-theme="dark"] .dashboard-app .provider-service-chip {
+  background-color: #111c2d;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .dashboard-app .provider-source-card.disabled {
+  background-color: #0d1727;
+}
+
+html[data-theme="dark"] .dashboard-app .provider-source-heading h3 {
+  color: #f8fafc;
+}
+
+html[data-theme="dark"] .dashboard-app .provider-source-card > p,
+html[data-theme="dark"] .dashboard-app .provider-source-heading span {
+  color: #94a3b8;
+}
+
+html[data-theme="dark"]
+  .dashboard-app
+  .provider-source-card.disabled
+  .provider-source-action {
+  background-color: #334155;
+  color: #cbd5e1;
+}
+
+@media (max-width: 480px) {
+  .provider-source-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .insufficient-funds-card,
+  .purchase-error-card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+}

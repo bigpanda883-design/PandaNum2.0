@@ -1,0 +1,241 @@
+/* HowItWorks.css */
+
+.pricing-section {
+  background-color: #f8fafc;
+  padding: 80px 20px;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  color: #1e293b;
+}
+
+/* Header Styling */
+.pricing-header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 48px auto;
+}
+
+.pricing-pill {
+  display: inline-block;
+  background-color: #e0f2fe;
+  color: #0284c7;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.pricing-title {
+  font-size: 36px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+.pricing-subtitle {
+  font-size: 16px;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Cards Layout Container */
+.pricing-cards-container {
+  height: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 24px;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+/* Base Pricing Card */
+.pricing-card {
+  background-color: #f8f7f7;
+  border: 1px solid #fcfcfc;
+  border-radius: 24px;
+  padding: 32px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+/* Middle Active Card */
+.pricing-card.active-card {
+  border: 2px solid #0066ff;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 102, 255, 0.08);
+}
+
+/* Card Top Header */
+.card-top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 28px;
+  margin-bottom: 20px;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.most-bought-badge {
+  background-color: #e0f2fe;
+  color: #0284c7;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+}
+
+/* Pricing Wrapper */
+.card-price-wrapper {
+  margin-bottom: 28px;
+}
+
+.card-price {
+  font-size: 40px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1;
+  display: flex;
+  align-items: baseline;
+}
+
+.price-plus {
+  font-size: 24px;
+  font-weight: 600;
+  margin-left: 2px;
+}
+
+.card-price-sub {
+  font-size: 14px;
+  color: #64748b;
+  margin-top: 8px;
+}
+
+/* Features List (Left & Middle Cards) */
+.card-features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 32px;
+  flex-grow: 1;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.check-icon {
+  color: #0066ff;
+  font-size: 18px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Details List (Right Card) */
+.card-details-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex-grow: 1;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.detail-desc {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Action Button Container */
+.card-action-container {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.card-btn {
+  display: block;
+  width: 100%;
+  background-color: #0066ff;
+  color: #ffffff;
+  text-align: center;
+  padding: 14px 20px;
+  border-radius: 9999px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+  box-sizing: border-box;
+}
+
+.card-btn:hover {
+  background-color: #0052cc;
+}
+
+.card-btn:active {
+  transform: scale(0.99);
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+  .pricing-cards-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .pricing-card {
+    width: 100%;
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 576px) {
+  .pricing-title {
+    font-size: 28px;
+  }
+
+  .pricing-card {
+    padding: 24px;
+  }
+}

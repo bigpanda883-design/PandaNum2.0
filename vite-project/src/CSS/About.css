@@ -1,0 +1,233 @@
+.how-it-works-section {
+  width: 100%;
+  background-color: #f8fafc;
+  padding: 80px 24px;
+  box-sizing: border-box;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.how-it-works-container {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.how-it-works-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-pill-badge {
+  display: inline-block;
+  background-color: #e8f3ff;
+  color: #0066ff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-size: 38px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+  margin: 0 0 12px 0;
+}
+
+.section-subtitle {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #64748b;
+  margin: 0;
+  font-weight: 400;
+  max-width: 600px;
+}
+
+.steps-row {
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.step-card {
+  flex: 1;
+  background-color: #ffffff;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  will-change: transform, box-shadow;
+  cursor: pointer;
+}
+
+/* Updated hover state for blue highlight on mouse hover */
+.step-card:hover {
+  transform: translateY(-4px);
+  border-color: #93c5fd;
+  box-shadow: 0 16px 32px rgba(0, 102, 255, 0.12);
+}
+
+/* Turns the icon wrapper blue when card is hovered */
+.step-card:hover .step-icon-wrapper {
+  background-color: #0066ff;
+  color: #ffffff;
+}
+
+/* Turns the step number blue when card is hovered */
+.step-card:hover .step-number {
+  color: #0066ff;
+}
+
+.step-card.active-card {
+  border-color: #93c5fd;
+  box-shadow: 0 16px 32px rgba(0, 102, 255, 0.12);
+}
+
+.step-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.step-icon-wrapper {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #e8f3ff;
+  color: #0066ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.step-icon-wrapper.active-icon {
+  background-color: #0066ff;
+  color: #ffffff;
+}
+
+.step-number {
+  font-size: 24px;
+  font-weight: 800;
+  color: #cbd5e1;
+  user-select: none;
+  transition: color 0.25s ease;
+}
+
+.step-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 12px 0;
+  line-height: 1.3;
+}
+
+.step-description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #64748b;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* ==========================================
+   MOBILE & RESPONSIVE BREAKPOINTS
+   ========================================== */
+
+/* Tablets & Smaller Desktops */
+@media (max-width: 992px) {
+  .steps-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .step-card {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .section-title {
+    font-size: 32px;
+  }
+}
+
+/* Mobile Devices */
+@media (max-width: 600px) {
+  .how-it-works-section {
+    padding: 48px 16px;
+  }
+
+  .how-it-works-header {
+    margin-bottom: 32px;
+  }
+
+  .section-title {
+    font-size: 26px;
+    letter-spacing: -0.5px;
+  }
+
+  .section-subtitle {
+    font-size: 14px;
+  }
+
+  .step-card {
+    padding: 20px 18px;
+  }
+
+  .step-card-top {
+    margin-bottom: 16px;
+  }
+
+  .step-icon-wrapper {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+
+  .step-number {
+    font-size: 20px;
+  }
+
+  .step-title {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  .step-description {
+    font-size: 13px;
+  }
+}

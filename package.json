@@ -1,0 +1,14 @@
+{
+  "scripts": {
+    "dev": "npm --prefix vite-project run dev",
+    "build": "npm --prefix vite-project run build",
+    "preview": "npm --prefix vite-project run preview"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.3.4",
+    "antd": "^6.6.4",
+    "framer-motion": "^13.4.0",
+    "react-icons": "^5.7.0",
+    "react-router-dom": "^7.18.4"
+  }
+}

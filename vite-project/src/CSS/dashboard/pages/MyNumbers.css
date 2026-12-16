@@ -1,0 +1,786 @@
+/* =========================================
+   PAGE WRAPPER
+========================================= */
+
+.mynumbers-page-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f6f8fc;
+  padding: 40px 20px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.mynumbers-container {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  color: #0f172a;
+  box-sizing: border-box;
+}
+
+.mynumbers-container *,
+.mynumbers-container *::before,
+.mynumbers-container *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   LIST VIEW
+========================================= */
+
+.list-header {
+  margin-bottom: 28px;
+}
+
+.main-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #0d1727;
+  margin: 0 0 6px;
+  letter-spacing: -0.02em;
+}
+
+.main-subtitle {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0;
+}
+
+.numbers-cards-flex {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Empty / error / no-results panel inside the numbers list. */
+.numbers-cards-flex .empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 40px 24px;
+  background: #ffffff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 20px;
+  text-align: center;
+  color: #64748b;
+}
+
+.numbers-cards-flex .empty-state strong {
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.numbers-cards-flex .empty-state span {
+  font-size: 14px;
+}
+
+.number-item-card {
+  width: 100%;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.number-item-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.item-card-left {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.country-circle-badge {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 50%;
+  background-color: #e0f2fe;
+  color: #0284c7;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.item-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.phone-number-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.phone-details-sub {
+  font-size: 13px;
+  color: #64748b;
+  overflow-wrap: anywhere;
+}
+
+.status-tag-row {
+  margin-top: 2px;
+}
+
+.badge-code-received-light {
+  display: inline-block;
+  background-color: #ecfdf5;
+  color: #10b981;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.item-card-right {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.item-price {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.status-pill-completed {
+  background-color: #f1f5f9;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.chevron-icon {
+  font-size: 18px;
+  color: #94a3b8;
+}
+
+/* =========================================
+   DETAIL HEADER
+========================================= */
+
+.mynumbers-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.back-circle-btn {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 50%;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #1e293b;
+  cursor: pointer;
+}
+
+.mynumbers-title {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0;
+  color: #0f172a;
+}
+
+/* =========================================
+   BLUE NUMBER BANNER
+========================================= */
+
+.number-card-banner {
+  width: 100%;
+  background-color: #0062e0;
+  border-radius: 28px;
+  padding: 28px 32px;
+  color: #ffffff;
+  margin-bottom: 32px;
+}
+
+.card-top-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.card-left-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-service-meta {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 8px;
+}
+
+.phone-number-display {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+  color: #ffffff;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.card-sub-info {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 20px;
+}
+
+.copy-card-btn {
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 20px;
+  padding: 8px 18px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.card-status-badge {
+  display: flex;
+}
+
+/* =========================================
+   INBOX
+========================================= */
+
+.inbox-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.inbox-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+  color: #0f172a;
+}
+
+.refresh-btn {
+  flex-shrink: 0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* =========================================
+   NO CODES
+========================================= */
+
+.no-codes-panel {
+  width: 100%;
+  border: 1px dashed #cbd5e1;
+  border-radius: 24px;
+  padding: 48px 24px;
+  text-align: center;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chat-bubble-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: #e0f2fe;
+  color: #0284c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.no-codes-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: #0f172a;
+}
+
+.no-codes-desc {
+  font-size: 13px;
+  color: #64748b;
+  max-width: 380px;
+  line-height: 1.45;
+  margin: 0 0 20px;
+}
+
+.get-code-btn {
+  background-color: #0062e0;
+  color: #ffffff;
+  border: none;
+  border-radius: 24px;
+  padding: 10px 24px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spin-icon {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   CODE RECEIVED
+========================================= */
+
+.code-received-panel {
+  width: 100%;
+  border: 1px solid #86efac;
+  border-radius: 24px;
+  padding: 24px;
+  background-color: #ffffff;
+}
+
+.received-card-header {
+  color: #16a34a;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.code-display-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.spaced-code-digits {
+  min-width: 0;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.digit-char {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0062e0;
+}
+
+.copy-code-pill-btn {
+  flex-shrink: 0;
+  background-color: #e0edff;
+  border: none;
+  border-radius: 20px;
+  padding: 7px 16px;
+  color: #0062e0;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.sms-message-text {
+  font-size: 13px;
+  color: #475569;
+  margin: 0 0 10px;
+  line-height: 1.4;
+}
+
+.sms-timestamp {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .mynumbers-page-wrapper {
+    padding: 24px 16px;
+  }
+
+  .number-item-card {
+    padding: 18px;
+  }
+
+  .number-card-banner {
+    padding: 24px;
+    border-radius: 24px;
+  }
+
+  .phone-number-display {
+    font-size: 28px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 640px) {
+  .mynumbers-page-wrapper {
+    width: 100%;
+    min-height: 100vh;
+    padding: 16px 12px;
+    overflow-x: hidden;
+  }
+
+  .mynumbers-container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .list-header {
+    margin-bottom: 20px;
+  }
+
+  .main-title {
+    font-size: 24px;
+  }
+
+  .main-subtitle {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* Number list */
+
+  .number-item-card {
+    width: 100%;
+    padding: 14px;
+    border-radius: 16px;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .item-card-left {
+    flex: 1;
+    min-width: 0;
+    gap: 10px;
+  }
+
+  .country-circle-badge {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    font-size: 10px;
+  }
+
+  .phone-number-title {
+    font-size: 14px;
+  }
+
+  .phone-details-sub {
+    font-size: 11px;
+  }
+
+  .item-card-right {
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+  }
+
+  .item-price {
+    font-size: 13px;
+  }
+
+  .status-pill-completed {
+    font-size: 10px;
+    padding: 3px 7px;
+  }
+
+  .chevron-icon {
+    display: none;
+  }
+
+  /* Detail header */
+
+  .mynumbers-header {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .back-circle-btn {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+  }
+
+  .mynumbers-title {
+    font-size: 21px;
+  }
+
+  /* Blue card */
+
+  .number-card-banner {
+    width: 100%;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+
+  .card-top-flex {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  .card-left-meta {
+    width: 100%;
+  }
+
+  .phone-number-display {
+    font-size: 23px;
+    word-break: break-word;
+  }
+
+  .card-sub-info {
+    font-size: 11px;
+  }
+
+  .copy-card-btn {
+    align-self: flex-start;
+    width: auto;
+  }
+
+  /* Inbox */
+
+  .inbox-section-header {
+    gap: 10px;
+  }
+
+  .inbox-title {
+    font-size: 15px;
+  }
+
+  .refresh-btn {
+    padding: 6px 11px;
+    font-size: 11px;
+  }
+
+  /* Empty state */
+
+  .no-codes-panel {
+    padding: 32px 16px;
+    border-radius: 18px;
+  }
+
+  .no-codes-desc {
+    max-width: 100%;
+  }
+
+  .get-code-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Received code */
+
+  .code-received-panel {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .code-display-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .spaced-code-digits {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .digit-char {
+    font-size: 22px;
+  }
+
+  .copy-code-pill-btn {
+    align-self: flex-start;
+  }
+}
+
+/* =========================================
+   VERY SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+  .mynumbers-page-wrapper {
+    padding: 12px 10px;
+  }
+
+  .number-item-card {
+    padding: 12px;
+  }
+
+  .country-circle-badge {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+  }
+
+  .phone-number-title {
+    font-size: 13px;
+  }
+
+  .phone-details-sub {
+    font-size: 10px;
+  }
+
+  .item-price {
+    font-size: 12px;
+  }
+
+  .number-card-banner {
+    padding: 16px;
+  }
+
+  .phone-number-display {
+    font-size: 20px;
+  }
+
+  .digit-char {
+    font-size: 20px;
+  }
+}
+/* -----------------------------------------------------------------------------
+   Cancel / refund control on the verification panel
+   -----------------------------------------------------------------------------
+   Releases the number back to the provider with a refund. Styled as a quiet
+   secondary action so it never competes with "Get code".
+   -------------------------------------------------------------------------- */
+.cancel-number-btn {
+  margin-top: 12px;
+  padding: 9px 18px;
+  border-radius: 22px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cancel-number-btn:hover {
+  border-color: #fca5a5;
+  background-color: #fef2f2;
+  color: #dc2626;
+}
+
+html[data-theme="dark"] .dashboard-app .cancel-number-btn {
+  background-color: #151d2e;
+  border-color: #263149;
+  color: #93a3bd;
+}
+
+html[data-theme="dark"] .dashboard-app .cancel-number-btn:hover {
+  border-color: rgba(248, 113, 113, 0.5);
+  background-color: rgba(220, 38, 38, 0.14);
+  color: #f87171;
+}
+
+/* Provider error message under the Get code button. */
+.code-error-text {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 13px;
+  line-height: 1.45;
+  max-width: 420px;
+}
+
+html[data-theme="dark"] .dashboard-app .code-error-text {
+  background-color: rgba(220, 38, 38, 0.12);
+  border-color: rgba(220, 38, 38, 0.35);
+  color: #fca5a5;
+}
+
+@media (max-width: 640px) {
+  .cancel-number-btn {
+    width: 100%;
+  }
+}
