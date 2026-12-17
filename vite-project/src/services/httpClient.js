@@ -66,7 +66,7 @@ const BUNDLED_API_BASE_URL =
  * It is evaluated at RUNTIME and never on localhost, so `npm run dev`,
  * `vite preview` and the Vite proxy behave exactly as before.
  */
-const PRODUCTION_API_BASE_URL = "https://pandanumbers-api.onrender.com";
+const PRODUCTION_API_BASE_URL = "https://pandanum2-0.onrender.com";
 
 /**
  * True when a URL points at this machine.
