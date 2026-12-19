@@ -282,9 +282,7 @@ export default function Deposit() {
             <p className="transfer-value" aria-label="Your account number">
               {account.accountNumber}
             </p>
-            {account.accountName && (
-              <span className="ref-text">{account.accountName}</span>
-            )}
+            <span className="ref-text">Panda Numb</span>
           </div>
 
           <button type="button" className="primary-btn" onClick={handleCopy}>
