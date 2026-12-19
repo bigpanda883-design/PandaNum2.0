@@ -8,17 +8,19 @@ import {
   FiSun,
   FiX,
 } from "react-icons/fi";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useTheme } from "../../context/themeStore";
 import { requestJson } from "../../services/httpClient";
 import "../../CSS/auth/Login.css";
 
 function ForgotPassword() {
+  const navigate = useNavigate();
   const { isDarkMode, toggleTheme } = useTheme();
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [requestSent, setRequestSent] = useState(false);
+  const [code, setCode] = useState("");
   const [toast, setToast] = useState(null);
 
   const triggerToast = (message, type = "error") => {
@@ -39,7 +41,7 @@ function ForgotPassword() {
     try {
       const payload = await requestJson("/api/auth/forgot-password", {
         method: "POST",
-        operation: "send password reset link",
+        operation: "send password reset code",
         body: { email: normalizedEmail },
         timeoutMs: 30_000,
       });
@@ -49,7 +51,35 @@ function ForgotPassword() {
       setRequestSent(true);
     } catch (requestError) {
       const message =
-        requestError?.message || "Could not send the reset link. Try again.";
+        requestError?.message || "Could not send the reset code. Try again.";
+      setError(message);
+      triggerToast(message);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleVerifyCode = async (event) => {
+    event.preventDefault();
+    if (!/^\d{5}$/.test(code)) {
+      setError("Enter the five-digit code from your email.");
+      return;
+    }
+    setError("");
+    setIsSubmitting(true);
+    try {
+      const payload = await requestJson("/api/auth/verify-reset-code", {
+        method: "POST",
+        operation: "verify password reset code",
+        body: { email: email.trim().toLowerCase(), code },
+        timeoutMs: 30_000,
+      });
+      if (!payload?.valid || !payload?.resetToken) {
+        throw new Error("The code could not be verified. Request a new one.");
+      }
+      navigate(`/reset-password?token=${encodeURIComponent(payload.resetToken)}`);
+    } catch (requestError) {
+      const message = requestError?.message || "Could not verify the code. Try again.";
       setError(message);
       triggerToast(message);
     } finally {
@@ -85,12 +115,12 @@ function ForgotPassword() {
           <div className="auth-hero-text">
             <h1>Get back to your Panda Number account.</h1>
             <p>
-              We’ll email a secure, single-use password reset link that expires
-              after 15 minutes.
+              We’ll email a five-digit password reset code that expires
+              after 10 minutes.
             </p>
           </div>
           <p className="auth-footer-note">
-            Your password only changes after you use the secure link.
+            Your password only changes after your email code is verified.
           </p>
         </div>
       </div>
@@ -131,22 +161,51 @@ function ForgotPassword() {
               <h1>Check your email</h1>
               <p>
                 If an account exists for <strong>{email.trim()}</strong>, a
-                password reset link has been sent. The link expires in 15
+                five-digit password reset code has been sent. It expires in 10
                 minutes. Check your spam folder too.
               </p>
-              <button
-                type="button"
-                className="auth-submit"
-                onClick={() => setRequestSent(false)}
-              >
-                Try another email
-              </button>
+              <form className="auth-form" onSubmit={handleVerifyCode} noValidate>
+                <div className="field-group">
+                  <label htmlFor="reset-code">Five-digit code</label>
+                  <input
+                    id="reset-code"
+                    name="code"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    maxLength={5}
+                    value={code}
+                    onChange={(event) => {
+                      setCode(event.target.value.replace(/\D/g, "").slice(0, 5));
+                      setError("");
+                    }}
+                    placeholder="12345"
+                    required
+                  />
+                  {error && <span className="field-error">{error}</span>}
+                </div>
+                <button className="auth-submit" type="submit" disabled={isSubmitting}>
+                  {isSubmitting ? "Verifying code…" : "Verify code"}
+                </button>
+                <button
+                  type="button"
+                  className="auth-submit"
+                  disabled={isSubmitting}
+                  onClick={() => {
+                    setRequestSent(false);
+                    setCode("");
+                    setError("");
+                  }}
+                >
+                  Try another email
+                </button>
+              </form>
             </div>
           ) : (
             <>
               <div className="auth-heading">
                 <h1>Reset your password</h1>
-                <p>Enter the email address linked to your account.</p>
+                <p>Enter your account email. We’ll send a five-digit reset code through Brevo.</p>
               </div>
 
               <form className="auth-form" onSubmit={handleSubmit} noValidate>
@@ -183,10 +242,10 @@ function ForgotPassword() {
                   {isSubmitting ? (
                     <>
                       <FiLoader className="loading-icon" aria-hidden="true" />{" "}
-                      Sending reset link…
+                      Sending code…
                     </>
                   ) : (
-                    "Send Reset Link"
+                    "Send Reset Code"
                   )}
                 </button>
               </form>

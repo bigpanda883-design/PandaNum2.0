@@ -1,15 +1,20 @@
 import nodemailer from "nodemailer";
 import crypto from "node:crypto";
+import { BrevoClient } from "@getbrevo/brevo";
 
 /**
  * Panda Numbers - outgoing email
  * ==============================
  *
- * Mail is sent through the configured Gmail mailbox over SMTP
- * with a Google App Password. Credentials live ONLY in the backend environment;
+ * Mail prefers Brevo's transactional email API, with Gmail SMTP and Gmail API
+ * as fallbacks. Credentials live ONLY in the backend environment;
  * nothing here is ever bundled into the React app or returned in an API response.
  *
- * Canonical variables (as configured on Render):
+ * Canonical Brevo variables (as configured on Render):
+ *   BREVO_API_KEY
+ *   BREVO_SENDER_EMAIL  <verified Brevo sender>
+ *   BREVO_SENDER_NAME   Panda Number
+ * Gmail SMTP fallback variables:
  *   SMTP_HOST  smtp.gmail.com
  *   SMTP_PORT  465            (port 587 with SMTP_SECURE=false also works)
  *   SMTP_USER  pandanumbersms@gmail.com
@@ -35,6 +40,17 @@ const SMTP_FROM =
   process.env.MAIL_FROM ||
   process.env.EMAIL_FROM ||
   "Panda Number <pandanumbersms@gmail.com>";
+const BREVO_API_KEY = process.env.BREVO_API_KEY || process.env.brevoapikey || "";
+const BREVO_SENDER_EMAIL =
+  process.env.BREVO_SENDER_EMAIL ||
+  SMTP_FROM.match(/<([^>]+)>/)?.[1] ||
+  SMTP_FROM;
+const BREVO_SENDER_NAME = process.env.BREVO_SENDER_NAME ||
+  SMTP_FROM.match(/^([^<]+)</)?.[1]?.trim() ||
+  "Panda Number";
+const brevoClient = BREVO_API_KEY
+  ? new BrevoClient({ apiKey: BREVO_API_KEY })
+  : null;
 const GOOGLE_CLIENT_ID =
   process.env.GOOGLE_CLIENT_ID || process.env.GMAIL_CLIENT_ID || "";
 const GOOGLE_CLIENT_SECRET =
@@ -84,7 +100,7 @@ let cachedAccessTokenExpiresAt = 0;
 
 /** True when SMTP is configured. Never exposes the credentials themselves. */
 export function isEmailConfigured() {
-  return Boolean(transporter || hasGmailApiCredentials());
+  return Boolean(BREVO_API_KEY || transporter || hasGmailApiCredentials());
 }
 
 export function getEmailSender() {
@@ -136,6 +152,28 @@ function escapeHtml(value) {
  * @returns {Promise<{delivered:boolean, reason?:string}>}
  */
 async function send({ to, subject, text, html }) {
+  if (brevoClient) {
+    try {
+      await brevoClient.transactionalEmails.sendTransacEmail({
+        sender: { name: BREVO_SENDER_NAME, email: BREVO_SENDER_EMAIL },
+        to: [{ email: to }],
+        subject,
+        textContent: text,
+        htmlContent: html,
+      });
+      return { delivered: true };
+    } catch (error) {
+      console.error(
+        `[email] Brevo delivery failed for "${subject}":`,
+        error?.statusCode || error?.name || "SEND_FAILED",
+      );
+      return {
+        delivered: false,
+        reason: error?.statusCode || error?.name || "SEND_FAILED",
+      };
+    }
+  }
+
   if (hasGmailApiCredentials()) {
     try {
       await sendWithGmailApi({ to, subject, text, html });
@@ -392,7 +430,7 @@ export async function sendWelcomeEmail({ email, name }) {
 }
 
 /**
- * The six-digit password reset code.
+ * The five-digit password reset code.
  *
  * The code exists only in this email and as a bcrypt hash in the database: it is
  * never logged, returned by the API, or stored in plaintext.
@@ -423,7 +461,7 @@ export async function sendPasswordResetEmail(email, code) {
   const text = [
     "Panda Number",
     "",
-    `Your password reset code is: ${code}`,
+    `Your 5-digit password reset code is: ${code}`,
     "",
     `This code expires in ${expiresInMinutes} minutes and can be used once.`,
     "",

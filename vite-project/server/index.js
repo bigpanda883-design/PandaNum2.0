@@ -10,6 +10,7 @@ import {
   clearWebhookEvent,
   completePasswordReset,
   createUser,
+  createPasswordResetCode,
   createEmailVerificationCode,
   createPasswordResetToken,
   createSession,
@@ -62,7 +63,7 @@ import {
 import db from "./db.js";
 import {
   RESET_CODE_TTL_MINUTES,
-  sendPasswordResetLinkEmail,
+  sendPasswordResetEmail,
   isEmailConfigured,
   sendLoginNotificationEmail,
   sendEmailVerificationEmail,
@@ -2268,71 +2269,35 @@ app.post("/api/auth/forgot-password", async (req, res) => {
   const genericResponse = () =>
     res.json({
       message:
-        "If an account exists for this email, a password reset link has been sent.",
+        "If an account exists for this email, a five-digit reset code has been sent.",
     });
 
   if (!user) return genericResponse();
 
-  const resetToken = crypto.randomBytes(32).toString("hex");
-  const expiresAt = new Date(Date.now() + 15 * 60 * 1000).toISOString();
+  const code = crypto.randomInt(0, 100_000).toString().padStart(5, "0");
+  const expiresAt = new Date(
+    Date.now() + RESET_CODE_TTL_MINUTES * 60 * 1000,
+  ).toISOString();
   await invalidatePasswordResetTokensForUser(user.id);
   await invalidatePasswordResetCodesForUser(user.id);
-  await createPasswordResetToken({
+  await createPasswordResetCode({
     userId: user.id,
-    tokenHash: hashToken(resetToken),
+    codeHash: await bcrypt.hash(code, 10),
     expiresAt,
   });
-
-  const frontendBase =
-    process.env.FRONTEND_URL ||
-    process.env.APP_URL ||
-    "https://panda-numb.vercel.app";
-  let resetUrl;
-  try {
-    const frontendUrl = new URL(frontendBase);
-    const isLocalHost =
-      frontendUrl.hostname === "localhost" ||
-      frontendUrl.hostname === "127.0.0.1" ||
-      frontendUrl.hostname === "0.0.0.0";
-    if (
-      (process.env.NODE_ENV === "production" &&
-        (frontendUrl.protocol !== "https:" || isLocalHost)) ||
-      !["http:", "https:"].includes(frontendUrl.protocol)
-    ) {
-      throw new Error("INVALID_FRONTEND_URL");
-    }
-    frontendUrl.pathname = "/reset-password";
-    frontendUrl.search = "";
-    frontendUrl.hash = "";
-    frontendUrl.searchParams.set("token", resetToken);
-    resetUrl = frontendUrl.toString();
-  } catch {
-    console.error(
-      "[auth] invalid password reset frontend URL; using Vercel app",
-    );
-    const frontendUrl = new URL(
-      "https://panda-numb.vercel.app/reset-password",
-    );
-    frontendUrl.searchParams.set("token", resetToken);
-    resetUrl = frontendUrl.toString();
-  }
-
-  const delivery = await sendPasswordResetLinkEmail(email, {
-    resetUrl,
-    expiresInMinutes: 15,
-  });
+  const delivery = await sendPasswordResetEmail(email, code);
   if (!delivery?.delivered) {
-    console.warn("[auth] password reset link email was not delivered");
+    console.warn("[auth] password reset code email was not delivered");
   }
 
   return genericResponse();
 });
 
 /**
- * Step C - check the six-digit code.
+ * Step C - check the five-digit code.
  *
  * On success a SHORT-LIVED SINGLE-USE TOKEN is issued. The code itself is then
- * spent: knowing six digits must not be permanent permission to set a new
+ * spent: knowing five digits must not be permanent permission to set a new
  * password, and the token can be invalidated the moment it is used.
  */
 app.post("/api/auth/verify-reset-code", async (req, res) => {
@@ -2360,12 +2325,12 @@ app.post("/api/auth/verify-reset-code", async (req, res) => {
     );
   }
 
-  if (!/^\d{6}$/.test(code)) {
+  if (!/^\d{5}$/.test(code)) {
     return fail(
       res,
       400,
       "INVALID_CODE",
-      "Reset code must be a 6-digit number.",
+      "Reset code must be a 5-digit number.",
     );
   }
 
@@ -2455,7 +2420,7 @@ app.post("/api/auth/verify-reset-code", async (req, res) => {
 /**
  * Steps D + E - set the new password.
  *
- * Authentication here is the reset TOKEN, never the six-digit code: the code
+ * Authentication here is the reset TOKEN, never the five-digit code: the code
  * was already exchanged for the token in verify-reset-code.
  *
  * Accepts either:
@@ -2536,7 +2501,7 @@ app.post("/api/auth/reset-password", async (req, res) => {
   }
 
   // ---- Path 2: email + code, verified here ------------------------------
-  if (!validateEmail(email) || !/^\d{6}$/.test(code)) {
+  if (!validateEmail(email) || !/^\d{5}$/.test(code)) {
     return fail(
       res,
       400,

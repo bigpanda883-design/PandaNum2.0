@@ -174,7 +174,7 @@ function ResetPassword() {
             </p>
           </div>
           <p className="auth-footer-note">
-            This single-use reset link expires 15 minutes after it was sent.
+            This reset session expires 15 minutes after your email code is verified.
           </p>
         </div>
       </div>
@@ -227,11 +227,11 @@ function ResetPassword() {
             <div className="auth-heading">
               <h1>Reset link unavailable</h1>
               <p>
-                This link is incomplete. Request a new password reset link to
-                continue.
+                This reset session is incomplete. Request a new five-digit
+                password reset code to continue.
               </p>
               <Link className="auth-submit reset-login-link" to="/forgot-password">
-                Request a new reset link
+                Request a new reset code
               </Link>
             </div>
           ) : (

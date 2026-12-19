@@ -16,6 +16,12 @@ services:
         value: pandanumb
       - key: FRONTEND_URL
         value: https://panda-numb.vercel.app
+      - key: BREVO_API_KEY
+        sync: false
+      - key: BREVO_SENDER_EMAIL
+        sync: false
+      - key: BREVO_SENDER_NAME
+        value: Panda Number
       - key: GOOGLE_CLIENT_ID
         sync: false
       - key: GOOGLE_CLIENT_SECRET
@@ -59,5 +65,11 @@ services:
         sync: false
       - key: FRONTEND_URL
         sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: BREVO_SENDER_EMAIL
+        sync: false
+      - key: BREVO_SENDER_NAME
+        value: Panda Number
       - key: ADMIN_EMAILS
         sync: false
